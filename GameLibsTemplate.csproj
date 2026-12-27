@@ -30,9 +30,7 @@
   </Target>
   <ItemGroup Condition="'$(ManagedDir)' != ''">
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
-    <Reference Include="$(ManagedDir)/Assembly-CSharp.dll" Publicize="true" Private="false" />
-    <Reference Include="$(ManagedDir)/UnityEngine.dll;$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
-    <Reference Include="$(ManagedDir)/System.ValueTuple.dll" Private="false" Condition="'$(TargetFramework)' == 'hk1512620'" />
+    <Reference Include="@(GameLibsAssembly->'$(ManagedDir)/%(Identity).dll')" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
