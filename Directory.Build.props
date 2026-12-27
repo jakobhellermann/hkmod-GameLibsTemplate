@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <!-- 
-    Determines the name of the zip that gets built as `dist/out/Name-$version-$hkversion.zip`, and the `Mods/Name` copy directory.
+    Determines the name of the zip that gets built as `out/Name-$version-$hkversion.zip`, and the `Mods/Name` copy directory.
     This should match the `<Name>` in modlinks and the `GameLibsTemplateMod` class name.
     -->
     <AssemblyTitle>GameLibsTemplateMod</AssemblyTitle>

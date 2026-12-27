@@ -51,13 +51,13 @@
       <ExportName>$(AssemblyTitle)-$(Version)-$(TargetFramework)</ExportName>
     </PropertyGroup>
 
-    <MakeDir Directories="dist/out" />
+    <MakeDir Directories="out" />
     
-    <Delete Files="dist/out/$(AssemblyTitle)-**-$(TargetFramework).zip" />
+    <Delete Files="out/$(AssemblyTitle)-**-$(TargetFramework).zip" />
     <RemoveDir Directories="$(IntermediateOutputPath)/$(ExportName)" />
     <Copy SourceFiles="@(Binaries)" DestinationFolder="$(IntermediateOutputPath)/$(ExportName)/%(Binaries.LocalDir)" />
     
-    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)/$(ExportName)" DestinationFile="dist/out/$(ExportName).zip" Overwrite="true" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)/$(ExportName)" DestinationFile="out/$(ExportName).zip" Overwrite="true" />
     <RemoveDir Directories="$(IntermediateOutputPath)/$(ExportName)" />
   </Target>
 
