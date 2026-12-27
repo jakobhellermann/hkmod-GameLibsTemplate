@@ -5,6 +5,9 @@
 
     <!-- Steam library location for convenience defining the below. -->
     <GameBaseDir>C:/Program Files (x86)/Steam/steamapps/common</GameBaseDir>
+
+    <!-- Reference your local game files instead of GameLibs, to see method bodies when using goto definition -->
+    <!-- <UseLocalGameAssemblies>true</UseLocalGameAssemblies> -->
   </PropertyGroup>
 
   <!-- Paths to each install. Only required to copy the mod into the game on build. -->

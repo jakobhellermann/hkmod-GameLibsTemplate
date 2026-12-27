@@ -21,16 +21,20 @@
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- When ManagedDir is set, publicize and reference that instead of using gamelibs, for better source browsing -->
-  <PropertyGroup Condition="'$(ManagedDir)' != ''">
+  <!-- When `UseLocalGameAssemblies` is set, publicize and reference `ManagedDir` instead of using gamelibs -->
+  <PropertyGroup Condition="'$(ModsDir)' != ''">
+    <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(ModsDir)'))</ModsBaseDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseLocalGameAssemblies)' == 'true'">
     <ExcludeAssetsIfLocalReference>compile</ExcludeAssetsIfLocalReference>
   </PropertyGroup>
-  <Target Name="ValidateManagedDir" BeforeTargets="BeforeBuild" Condition="'$(ManagedDir)' != ''">
-    <Error Condition="!Exists('$(ManagedDir)')" Text="ManagedDir '$(ManagedDir)' does not exist" />
+  <Target Name="ValidateLocalGameAssemblies" BeforeTargets="BeforeBuild" Condition="'$(UseLocalGameAssemblies)' == 'true'">
+    <Error Condition="'$(ModsDir)' == ''" Text="UseLocalGameAssemblies needs ModsDir to find the game's Managed folder" />
+    <Error Condition="'$(ModsDir)' != '' And !Exists('$(ModsBaseDir)')" Text="Game folder '$(ModsBaseDir)' does not exist" />
   </Target>
-  <ItemGroup Condition="'$(ManagedDir)' != ''">
+  <ItemGroup Condition="'$(UseLocalGameAssemblies)' == 'true'">
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
-    <Reference Include="@(GameLibsAssembly->'$(ManagedDir)/%(Identity).dll')" Private="false" />
+    <Reference Include="@(GameLibsAssembly->'$(ModsBaseDir)/%(Identity).dll')" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,9 +62,6 @@
   </Target>
 
   <Target Name="CopyMod" AfterTargets="PostBuildEvent" Condition="'$(ModsDir)' != ''">
-    <PropertyGroup>
-      <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(ModsDir)'))</ModsBaseDir>
-    </PropertyGroup>
     <Error Condition="!Exists('$(ModsBaseDir)')" Text="Game folder '$(ModsBaseDir)' does not exist" />
     <Message Importance="high" Text="Copying mod files to $(ModsDir)" />
     <Copy
