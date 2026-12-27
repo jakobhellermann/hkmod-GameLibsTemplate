@@ -9,6 +9,9 @@ public class GameLibsTemplateMod : Mod, ITogglableMod
     {
         Log("Initialized");
         ModHooks.AttackHook += LogAttack;
+
+        // use new api items through extension methods
+        var loadedSceneCount = UnityEngine.SceneManagement.SceneManager.loadedSceneCount;
     }
 
     public void Unload()
