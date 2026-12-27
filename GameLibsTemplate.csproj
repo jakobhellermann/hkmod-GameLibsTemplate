@@ -1,10 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- the default build target if not overridden in HollowKnightPath.props -->
-  <PropertyGroup Condition="'$(TargetFramework)' == '' And '$(CI)' != 'true' And '$(_IsPacking)' != 'true'"><TargetFramework>hk1512620</TargetFramework></PropertyGroup>
-  <!-- 
-  Optional local paths to copy the mod to on build. The file should be gitignored, an example can be found at HollowKnightPath.props.example.
-  -->
-  <Import Condition="Exists('HollowKnightPath.props')" Project="HollowKnightPath.props" />
   <Import Project="HollowKnight.TargetFrameworks.props" />
 
   <PropertyGroup>
