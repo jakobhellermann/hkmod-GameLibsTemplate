@@ -1,14 +1,23 @@
-using BepInEx;
+using GlobalEnums;
+using Modding;
 
-namespace hkmod_GameLibsTemplate;
+namespace GameLibsTemplate;
 
-// TODO - adjust the plugin guid as needed
-[BepInAutoPlugin(id: "io.github.yourgithubusername.hkmod_gamelibstemplate")]
-public partial class hkmod_GameLibsTemplatePlugin : BaseUnityPlugin
+public class GameLibsTemplatePlugin : Mod, ITogglableMod
 {
-    private void Awake()
+    public override void Initialize()
     {
-        // Put your initialization logic here
-        Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
+        Log("Initialized");
+        ModHooks.AttackHook += LogAttack;
+    }
+
+    public void Unload()
+    {
+        ModHooks.AttackHook -= LogAttack;
+    }
+
+    private void LogAttack(AttackDirection _)
+    {
+        Log("Attacked");
     }
 }

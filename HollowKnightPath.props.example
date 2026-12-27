@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <!-- Uncomment the line below to specify the default build target, or run `dotnet build -f hk1512620` to override it once. -->
+    <!-- <TargetFramework>hk1512620</TargetFramework> -->
+
+    <!-- Steam library location for convenience defining the below. -->
+    <GameBaseDir>C:/Program Files (x86)/Steam/steamapps/common</GameBaseDir>
+  </PropertyGroup>
+
+  <!-- Paths to each install. Only required to copy the mod into the game on build. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'hk1578'"><HkGameDir>$(GameBaseDir)/Hollow Knight-1.5.78.11833</HkGameDir></PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'hk1512620'"><HkGameDir>$(GameBaseDir)/Hollow Knight</HkGameDir></PropertyGroup>
+
+  <PropertyGroup Condition="'$(HkGameDir)' != ''"><ModsDir>$(HkGameDir)/hollow_knight_Data/Managed/Mods</ModsDir></PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'hk1512620'">
+    <!-- You can copy to additional directories here, if necessary. -->
+    <!-- <AdditionalModsDir Include="$(GameBaseDir)/Hollow Knight-proton/hollow_knight_Data/Managed/Mods" /> -->
+  </ItemGroup>
+</Project>

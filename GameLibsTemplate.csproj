@@ -1,11 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- the default build target if not overridden in HollowKnightPath.props -->
+  <PropertyGroup Condition="'$(TargetFramework)' == '' And '$(CI)' != 'true' And '$(_IsPacking)' != 'true'"><TargetFramework>hk1512620</TargetFramework></PropertyGroup>
   <!-- 
-  Imports silksong path properties only if present in order to allow CI builds. The file should be gitignored.
-  If you are checking out from git and need to create a new one, you can use `dotnet new silksongpath` to generate one.
+  Optional local paths to copy the mod to on build. The file should be gitignored, an example can be found at HollowKnightPath.props.example.
   -->
-  <Import Condition="Exists('SilksongPath.props')" Project="SilksongPath.props" />
+  <Import Condition="Exists('HollowKnightPath.props')" Project="HollowKnightPath.props" />
+  <Import Project="HollowKnight.TargetFrameworks.props" />
+
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFrameworks>hk1512620;hk1578</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
@@ -17,33 +20,15 @@
     <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/</PathMap>
 
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
     <RepositoryUrl>https://github.com/YourGitHubUsername/hkmod-GameLibsTemplate</RepositoryUrl>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
-    <PackageReference Include="HarmonyX" Version="2.9.0" />
-    <PackageReference Include="Harmonize" Version="1.0.6" PrivateAssets="all" />
-    <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0" PrivateAssets="all" />
-    <PackageReference
-      Include="UnityEngine.Modules"
-      Version="6000.0.61"
-      IncludeAssets="compile"
-    />
-    <PackageReference
-      Include="Silksong.GameLibs"
-      Version="*-*"
-      PrivateAssets="all"
 
-    />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Remove="thunderstore/temp;thunderstore/dist" />
     <None Include="README.md" Pack="True" PackagePath="README.md" />
-    <None Include="thunderstore/icon.png" Pack="True" PackagePath="icon.png" />
   </ItemGroup>
 
   <Target Name="PackageMod" AfterTargets="PostBuildEvent">
@@ -51,49 +36,41 @@
       <Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/" />
       <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
     </ItemGroup>
+
     <PropertyGroup>
-      <ThunderstoreDir>$(ProjectDir)/thunderstore</ThunderstoreDir>
+      <ExportName>$(AssemblyTitle)-$(Version)-$(TargetFramework)</ExportName>
     </PropertyGroup>
 
-    <!-- Thunderstore packaging -->
-    <RemoveDir Directories="$(ThunderstoreDir)/temp;$(ThunderstoreDir)/dist" />
-    <MakeDir Directories="$(ThunderstoreDir)/temp" />
-    <Copy
-      SourceFiles="@(Binaries)"
-      DestinationFolder="$(ThunderstoreDir)/temp/%(Binaries.PackDir)"
-    />
-    <PropertyGroup>
-      <ThunderstorePkgVersion>$([System.String]::Copy($(Version)).Split('-')[0])</ThunderstorePkgVersion>
-    </PropertyGroup>
-    <Exec Command="dotnet tool restore" />
-    <Exec
-      Command="dotnet tcli build --config-path &quot;$(ThunderstoreDir)/thunderstore.toml&quot; --package-name &quot;$(AssemblyTitle)&quot; --package-version $(ThunderstorePkgVersion)"
-      StandardOutputImportance="High"
-      StandardErrorImportance="High"
-    />
+    <MakeDir Directories="dist/out" />
+    
+    <Delete Files="dist/out/$(AssemblyTitle)-**-$(TargetFramework).zip" />
+    <RemoveDir Directories="$(IntermediateOutputPath)/$(ExportName)" />
+    <Copy SourceFiles="@(Binaries)" DestinationFolder="$(IntermediateOutputPath)/$(ExportName)/%(Binaries.LocalDir)" />
+    
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)/$(ExportName)" DestinationFile="dist/out/$(ExportName).zip" Overwrite="true" />
+    <RemoveDir Directories="$(IntermediateOutputPath)/$(ExportName)" />
   </Target>
 
   <ItemGroup>
-    <!-- Add the main SilksongPluginsFolder as a copy target, if present -->
-    <AdditionalPluginFolderPath
-      Include="$(SilksongPluginsFolder)"
-      Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')"
-    />
+    <!-- Add the standard ModsDir defined in HKPath.props -->
+    <AdditionalModsDir Include="$(ModsDir)" Condition="'$(ModsDir)' != ''" />
   </ItemGroup>
 
   <Target
     Name="CopyMod"
     AfterTargets="PostBuildEvent"
-    Outputs="%(AdditionalPluginFolderPath.Identity)"
+    Condition="'@(AdditionalModsDir)' != ''"
+    Outputs="%(AdditionalModsDir.Identity)"
   >
     <PropertyGroup>
-      <Destination>%(AdditionalPluginFolderPath.Identity)</Destination>
+      <Destination>%(AdditionalModsDir.Identity)</Destination>
+      <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(Destination)'))</ModsBaseDir>
     </PropertyGroup>
+    <Error Condition="!Exists('$(ModsBaseDir)')" Text="Game folder '$(ModsBaseDir)' does not exist" />
     <Message Importance="high" Text="Copying plugin files to $(Destination)" />
     <Copy
       SourceFiles="@(Binaries)"
-      DestinationFolder="$(Destination)/YourGitHubUsername-$(AssemblyTitle)/%(Binaries.LocalDir)"
-      Condition="'$(Destination)' != '' And Exists('$(Destination)')"
+      DestinationFolder="$(Destination)/$(AssemblyTitle)/%(Binaries.LocalDir)"
     />
   </Target>
 </Project>
