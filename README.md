@@ -25,6 +25,9 @@ between game versions.
 Ideally, these version differences are abstracted into a unified API to prevent littering your code with `#ifdef`s.
 [VersionInterop/UnityBackports.cs](./VersionInterop/UnityBackports.cs) contains some extension methods to allow using modern unity/dotnet APIs on older versions.
 
+If you want to go further with version support, the [hk1221](https://github.com/jakobhellermann/hkmod-GameLibsTemplate/tree/hk1221) branch
+additionally contains support for 1.2.2.1 (api 42), 1.3.1.5 and 1.4.3.2 (api74 speedrun community backports).
+
 ## `HollowKnightPath.props`
 
 This project builds out of the box and in CI, by referencing `HollowKnight.GameLibs` from nuget.
