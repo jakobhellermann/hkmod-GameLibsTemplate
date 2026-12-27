@@ -6,11 +6,10 @@
 
   <PropertyGroup>
     <!-- 
-    This is the name of your plugin as it would appear in-game and in a mod installer. 
-    This should match the `<Name>` in modlinks.
-    Allowed characters are A-Z, a-z, 0-9 and _ 
+    Determines the name of the zip that gets built as `dist/out/Name-$version-$hkversion.zip`, and the `Mods/Name` copy directory.
+    This should match the `<Name>` in modlinks and the `GameLibsTemplateMod` class name.
     -->
-    <AssemblyTitle>GameLibsTemplate</AssemblyTitle>
+    <AssemblyTitle>GameLibsTemplateMod</AssemblyTitle>
     <!--
     This is the version of your plugin as it would appear in-game and in a mod installer.
     It should follow the format major.minor.patch (semantic versioning). If you publish your mod
