@@ -15,12 +15,15 @@
         <ModdingApiVersion>77</ModdingApiVersion>
         <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
         <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+        <HarmonyVersion>2.5.0</HarmonyVersion>
     </PropertyGroup>
     <PropertyGroup Condition="'$(TargetFramework)' == 'hk1512620'">
         <HollowKnightVersion>1.5.12620</HollowKnightVersion>
         <ModdingApiVersion>78</ModdingApiVersion>
         <TargetFrameworkIdentifier>.NETStandard</TargetFrameworkIdentifier>
         <TargetFrameworkVersion>v2.1</TargetFrameworkVersion>
+        <HarmonyVersion>2.16.1</HarmonyVersion>
+        <HarmonyLibFramework>net452</HarmonyLibFramework>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(HollowKnightVersion)' != ''">
