@@ -2,7 +2,7 @@
   <Import Project="HollowKnight.TargetFrameworks.props" />
 
   <PropertyGroup>
-    <TargetFrameworks>hk1512620;hk1578</TargetFrameworks>
+    <TargetFrameworks>hk1512620;hk1578;hk1432;hk1315</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
