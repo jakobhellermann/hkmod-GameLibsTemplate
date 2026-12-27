@@ -62,7 +62,7 @@
       <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(ModsDir)'))</ModsBaseDir>
     </PropertyGroup>
     <Error Condition="!Exists('$(ModsBaseDir)')" Text="Game folder '$(ModsBaseDir)' does not exist" />
-    <Message Importance="high" Text="Copying plugin files to $(ModsDir)" />
+    <Message Importance="high" Text="Copying mod files to $(ModsDir)" />
     <Copy
       SourceFiles="@(Binaries)"
       DestinationFolder="$(ModsDir)/$(AssemblyTitle)/%(Binaries.LocalDir)"

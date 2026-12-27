@@ -3,7 +3,7 @@ using Modding;
 
 namespace GameLibsTemplate;
 
-public class GameLibsTemplatePlugin : Mod, ITogglableMod
+public class GameLibsTemplateMod : Mod, ITogglableMod
 {
     public override void Initialize()
     {
