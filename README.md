@@ -39,6 +39,7 @@ you get two feature:
 ## Building
 
 ```sh
+# Each of these commands builds the mod zip in `out/GameLibsTemplateMod-0.1.0-hk1578.zip`, and copies the built mod into the game if `HollowKnightPath.props` is set up properly
 dotnet build # uses the default target specified in GameTemplate.csproj
 dotnet build -f hk1512620
 dotnet build -f hk1578
