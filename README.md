@@ -1,7 +1,7 @@
 # hkmod-GameLibsTemplate
 
-A template Hollow Knight mod based on https://github.com/jakobhellermann/hkmod-GameLibsTemplate, making using of the
-`HollowKnight.GameLibs` nuget package.
+A template Hollow Knight mod based on [silksong-modding/Silksong.Modding.Templates](https://github.com/silksong-modding/Silksong.Modding.Templates) making using of the
+[`HollowKnight.GameLibs`](https://www.nuget.org/packages/HollowKnight.GameLibs) nuget package.
 
 ## Using this template
 
@@ -12,7 +12,7 @@ If you use this template, you need to rename a couple of things to your mod name
 ## Game Versions
 
 The `main` branch of the repo supports building `1.5.12620` and `1.5.78` in parallel.
-This works by declaring `hk1512620` and `hk1578` as supported `TargetFrameworks` in the csproj.
+This works by declaring `hk1512620` and `hk1578` as supported `TargetFrameworks` in the [csproj](./GameLibsTemplate.csproj).
 
 By default, `dotnet build` (and IDE builds) will use the default version specified in `Directory.Build.props`.
 This can be overriden in the gitignored `HollowKnightPath.props`, of by passing `-f hk1578` in the cli.
