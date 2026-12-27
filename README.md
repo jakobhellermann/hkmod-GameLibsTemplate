@@ -3,6 +3,36 @@
 A template Hollow Knight mod based on https://github.com/jakobhellermann/hkmod-GameLibsTemplate, making using of the
 `HollowKnight.GameLibs` nuget package.
 
+## Using this template
+
+If you use this template, you need to rename a couple of things to your mod name
+- `GameLibsTemplateMod.cs` and `.csproj`, and the c# namespace
+- The `<AssemblyTitle>` in `Directory.Build.props`
+
+## Game Versions
+
+The `main` branch of the repo supports building `1.5.12620` and `1.5.78` in parallel.
+This works by declaring `hk1512620` and `hk1578` as supported `TargetFrameworks` in the csproj.
+
+By default, `dotnet build` (and IDE builds) will use the default version specified in `Directory.Build.props`.
+This can be overriden in the gitignored `HollowKnightPath.props`, of by passing `-f hk1578` in the cli.
+Running `dotnet build -f ""` will build every supported game version.
+
+The game/dotnet version are specified in [HollowKnight.TargetFramework.props](./HollowKnight.TargetFrameworks.props),
+additional `#ifdef HK1512620` or `ifdef HK_1578_OR_OLDER` can be used to conditionally compile code that has to differ
+between game versions.
+
+Ideally, these version differences are abstracted into a unified API to prevent littering your code with `#ifdef`s.
+[VersionInterop/UnityBackports.cs](./VersionInterop/UnityBackports.cs) contains some extension methods to allow using modern unity/dotnet APIs on older versions.
+
+## `HollowKnightPath.props`
+
+This project builds out of the box and in CI, by referencing `HollowKnight.GameLibs` from nuget.
+By copying `HollowKnightPath.props.example` to `HollowKnightPath.props` and updating `GameBaseDir` to point to your game installation,
+you get two feature:
+1. `dotnet build` will automatically copy the mod into your game's `Mods/` folder
+2. If you go to definition on declarations in `GameLibs`, you will see the method bodies from the game instead of the stripped versions from `GameLibs`
+
 ## Building
 
 ```sh
