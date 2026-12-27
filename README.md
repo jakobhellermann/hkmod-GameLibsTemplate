@@ -1,6 +1,9 @@
 # hkmod-GameLibsTemplate
 
-A Hollow Knight: Silksong mod.
+A template Hollow Knight mod based on https://github.com/jakobhellermann/hkmod-GameLibsTemplate, making using of the
+`HollowKnight.GameLibs` nuget package.
+
+## Building
 
 ```sh
 dotnet build # uses the default target specified in GameTemplate.csproj
