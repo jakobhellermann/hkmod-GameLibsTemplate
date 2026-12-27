@@ -12,9 +12,4 @@
   <PropertyGroup Condition="'$(TargetFramework)' == 'hk1512620'"><HkGameDir>$(GameBaseDir)/Hollow Knight</HkGameDir></PropertyGroup>
 
   <PropertyGroup Condition="'$(HkGameDir)' != ''"><ModsDir>$(HkGameDir)/hollow_knight_Data/Managed/Mods</ModsDir></PropertyGroup>
-
-  <ItemGroup Condition="'$(TargetFramework)' == 'hk1512620'">
-    <!-- You can copy to additional directories here, if necessary. -->
-    <!-- <AdditionalModsDir Include="$(GameBaseDir)/Hollow Knight-proton/hollow_knight_Data/Managed/Mods" /> -->
-  </ItemGroup>
 </Project>

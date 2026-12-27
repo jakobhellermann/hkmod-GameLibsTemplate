@@ -51,26 +51,15 @@
     <RemoveDir Directories="$(IntermediateOutputPath)/$(ExportName)" />
   </Target>
 
-  <ItemGroup>
-    <!-- Add the standard ModsDir defined in HKPath.props -->
-    <AdditionalModsDir Include="$(ModsDir)" Condition="'$(ModsDir)' != ''" />
-  </ItemGroup>
-
-  <Target
-    Name="CopyMod"
-    AfterTargets="PostBuildEvent"
-    Condition="'@(AdditionalModsDir)' != ''"
-    Outputs="%(AdditionalModsDir.Identity)"
-  >
+  <Target Name="CopyMod" AfterTargets="PostBuildEvent" Condition="'$(ModsDir)' != ''">
     <PropertyGroup>
-      <Destination>%(AdditionalModsDir.Identity)</Destination>
-      <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(Destination)'))</ModsBaseDir>
+      <ModsBaseDir>$([System.IO.Path]::GetDirectoryName('$(ModsDir)'))</ModsBaseDir>
     </PropertyGroup>
     <Error Condition="!Exists('$(ModsBaseDir)')" Text="Game folder '$(ModsBaseDir)' does not exist" />
-    <Message Importance="high" Text="Copying plugin files to $(Destination)" />
+    <Message Importance="high" Text="Copying plugin files to $(ModsDir)" />
     <Copy
       SourceFiles="@(Binaries)"
-      DestinationFolder="$(Destination)/$(AssemblyTitle)/%(Binaries.LocalDir)"
+      DestinationFolder="$(ModsDir)/$(AssemblyTitle)/%(Binaries.LocalDir)"
     />
   </Target>
 </Project>
