@@ -60,6 +60,14 @@ internal static class SceneManagerPolyfill {
     extension(UnityEngine.SceneManagement.SceneManager) {
         // https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager-loadedSceneCount.html
         public static int loadedSceneCount => UnityEngine.SceneManagement.SceneManager.sceneCount;
+#if HK1221_OR_OLDER
+
+        // https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager.UnloadSceneAsync.html
+        public static AsyncOperation? UnloadSceneAsync(UnityEngine.SceneManagement.Scene scene) {
+            UnityEngine.SceneManagement.SceneManager.UnloadScene(scene);
+            return null;
+        }
+#endif
     }
 }
 
@@ -93,12 +101,61 @@ internal static class GameManagerPolyfill {
         public int timeSlowedCount {
             set => gm.timeSlowed = value > 0;
         }
+#if HK1221_OR_OLDER
+
+        public bool isLoading => HeroController.instance.transitionState != GlobalEnums.HeroTransitionState.WAITING_TO_TRANSITION;
+        public bool IsInSceneTransition => HeroController.instance.transitionState != GlobalEnums.HeroTransitionState.WAITING_TO_TRANSITION;
+
+        public void BeginSceneTransition(SceneLoadInfo info) => gm.ChangeToScene(info.SceneName, info.EntryGateName, 0f);
+#endif
     }
+#if HK1221_OR_OLDER
+
+    extension(GameManager) {
+        public static GameManager UnsafeInstance => GameManager._instance;
+    }
+#endif
 }
 
 internal static class ConstantsPolyfill {
     extension(Constants) {
         public static T GetConstantValue<T>(string constantName) => (T)typeof(Constants).GetField(constantName).GetValue(null);
+    }
+}
+#endif
+
+#if HK1221_OR_OLDER
+namespace UnityEngine {
+    // https://docs.unity3d.com/ScriptReference/RigidbodyType2D.html
+    public enum RigidbodyType2D {
+        Dynamic,
+        Kinematic,
+    }
+}
+
+internal static class Rigidbody2DPolyfill {
+    extension(Rigidbody2D rigidbody) {
+        // https://docs.unity3d.com/ScriptReference/Rigidbody2D-bodyType.html
+        public RigidbodyType2D bodyType {
+            get => rigidbody.isKinematic ? RigidbodyType2D.Kinematic : RigidbodyType2D.Dynamic;
+            set => rigidbody.isKinematic = value == RigidbodyType2D.Kinematic;
+        }
+    }
+}
+
+internal static class InputHandlerPolyfill {
+    extension(InputHandler) {
+        public static InputHandler Instance => GameManager.instance.inputHandler;
+    }
+}
+
+internal static class FSMUtilityPolyfill {
+    extension(FSMUtility) {
+        public static void SendEventToGameObject(GameObject go, string eventName, bool isRecursive) {
+            foreach (PlayMakerFSM fsm in isRecursive ? go.GetComponentsInChildren<PlayMakerFSM>() : go.GetComponents<PlayMakerFSM>()) {
+                fsm.SendEvent(eventName);
+            }
+        }
     }
 }
 #endif
